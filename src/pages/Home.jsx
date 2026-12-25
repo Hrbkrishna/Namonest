@@ -1,11 +1,11 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 import Trending from "../components/CollectionSection/Trending";
 import BestSeller from "../components/CollectionSection/BestSeller";
 import NewArrival from "../components/CollectionSection/NewArrival";
 import BrandCarousel from "../components/BrandCarousel";
-
-
 
 import {
   ArrowRight,
@@ -24,7 +24,6 @@ import {
   Activity,
   Dumbbell,
   Baby,
-  Sparkles,
 } from "lucide-react";
 
 import "./Home.css";
@@ -38,7 +37,7 @@ const banners = [
     highlight: "Elegant Room Decor",
     description: "Wall Art | Lighting | Plants | Showpieces & More",
     button: "Shop Room Decor",
-    link: "/category/home-decor",
+    link: "/shop/home-decor",
   },
   {
     image:
@@ -46,9 +45,10 @@ const banners = [
     eyebrow: "MAKE EVERY MOMENT SPECIAL",
     title: "Make Every Moment",
     highlight: "Extra Special",
-    description: "Birthday | Anniversary | Wedding | Personalized Gifts",
+    description:
+      "Birthday | Anniversary | Wedding | Personalized Gifts",
     button: "Explore Gifts",
-    link: "/gifts",
+    link: "/shop/gifts",
   },
   {
     image:
@@ -58,7 +58,7 @@ const banners = [
     highlight: "Generation",
     description: "Men | Women | Kids | Everyday Fashion & More",
     button: "Shop Fashion",
-    link: "/category/fashion",
+    link: "/shop/fashion",
   },
 ];
 
@@ -67,8 +67,16 @@ const categories = [
   { name: "Electronics", slug: "electronics", icon: Monitor },
   { name: "Home & Kitchen", slug: "home-kitchen", icon: ChefHat },
   { name: "Home Decor", slug: "home-decor", icon: Sofa },
-  { name: "Beauty & Care", slug: "beauty-personal-care", icon: Droplets },
-  { name: "Health & Wellness", slug: "health-wellness", icon: Activity },
+  {
+    name: "Beauty & Personal Care",
+    slug: "beauty-personal-care",
+    icon: Droplets,
+  },
+  {
+    name: "Health & Wellness",
+    slug: "health-wellness",
+    icon: Activity,
+  },
   { name: "Sports", slug: "sports", icon: Dumbbell },
   { name: "Toys & Baby", slug: "toys-baby", icon: Baby },
   { name: "Gifts", slug: "gifts", icon: Gift },
@@ -101,11 +109,11 @@ export default function Home() {
       {/* HERO SLIDER */}
       <section className="container home-hero">
         <div className="hero-slider">
-
           {banners.map((banner, index) => (
             <div
-              className={`hero-slide ${activeSlide === index ? "active" : ""
-                }`}
+              className={`hero-slide ${
+                activeSlide === index ? "active" : ""
+              }`}
               key={index}
               aria-hidden={activeSlide !== index}
             >
@@ -119,7 +127,6 @@ export default function Home() {
 
               {activeSlide === index && (
                 <div className="hero-content">
-
                   <span className="eyebrow">
                     {banner.eyebrow}
                   </span>
@@ -138,7 +145,6 @@ export default function Home() {
                     {banner.button}
                     <ArrowRight size={18} />
                   </Link>
-
                 </div>
               )}
             </div>
@@ -176,13 +182,11 @@ export default function Home() {
               />
             ))}
           </div>
-
         </div>
       </section>
 
       {/* SERVICE STRIP */}
       <section className="container service-strip">
-
         <div>
           <Truck />
           <span>
@@ -214,12 +218,10 @@ export default function Home() {
             <small>Always Here for You</small>
           </span>
         </div>
-
       </section>
 
-      {/* CATEGORIES */}
+      {/* SHOP BY CATEGORY */}
       <section className="container home-section">
-
         <div className="section-heading">
           <div>
             <span className="section-eyebrow">
@@ -228,7 +230,7 @@ export default function Home() {
             <h2>Shop by Category</h2>
           </div>
 
-          <Link to="/products">
+          <Link to="/shop">
             View All Categories <ArrowRight size={16} />
           </Link>
         </div>
@@ -236,7 +238,7 @@ export default function Home() {
         <div className="category-grid">
           {categories.map(({ name, slug, icon: Icon }) => (
             <Link
-              to={slug === "gifts" ? "/gifts" : `/category/${slug}`}
+              to={`/shop/${slug}`}
               className="category-tile"
               key={slug}
             >
@@ -248,25 +250,20 @@ export default function Home() {
             </Link>
           ))}
         </div>
-
       </section>
 
-
-      {/* New Arrival Products  */}
+      {/* NEW ARRIVAL PRODUCTS */}
       <NewArrival />
+
       {/* TRENDING PRODUCTS */}
       <Trending />
-      {/* BestSeller Products  */}
+
+      {/* BEST SELLER PRODUCTS */}
       <BestSeller />
 
-
-
       {/* GIFT BANNER */}
-
       <section className="container gift-banner">
-
         <div className="gift-banner-content">
-
           <span className="gift-label">
             <Gift size={15} strokeWidth={1.8} />
             MAKE EVERY MOMENT SPECIAL
@@ -285,22 +282,19 @@ export default function Home() {
             <span>Personalized</span>
           </div>
 
-          <Link to="/gifts" className="gift-shop-btn">
+          <Link to="/shop/gifts" className="gift-shop-btn">
             Explore Gifts
             <ArrowRight size={16} strokeWidth={2} />
           </Link>
-
         </div>
-
       </section>
-
-
-      {/* PROMOTIONAL BANNERS */}
 
       {/* PROMOTIONAL BANNERS */}
       <section className="container promo-grid">
-
-        <Link to="/category/home-decor" className="promo-card promo-home">
+        <Link
+          to="/shop/home-decor"
+          className="promo-card promo-home"
+        >
           <div className="promo-content">
             <strong>Home & Living</strong>
             <span>Up to 60% Off</span>
@@ -311,7 +305,7 @@ export default function Home() {
         </Link>
 
         <Link
-          to="/category/beauty-personal-care"
+          to="/shop/beauty-personal-care"
           className="promo-card promo-beauty"
         >
           <div className="promo-content">
@@ -324,7 +318,7 @@ export default function Home() {
         </Link>
 
         <Link
-          to="/category/electronics"
+          to="/shop/electronics"
           className="promo-card promo-electronics"
         >
           <div className="promo-content">
@@ -335,31 +329,26 @@ export default function Home() {
             </b>
           </div>
         </Link>
-
       </section>
 
-
-      {/* BRANDS */}
-
       {/* TOP BRANDS */}
-{/* TOP BRANDS */}
-<section className="container home-section brand-section">
-  <div className="section-heading">
-    <div>
-      <span className="section-eyebrow">
-        SHOP YOUR FAVOURITES
-      </span>
-      <h2>Top Brands on NamoNest</h2>
-    </div>
+      <section className="container home-section brand-section">
+        <div className="section-heading">
+          <div>
+            <span className="section-eyebrow">
+              SHOP YOUR FAVOURITES
+            </span>
+            <h2>Top Brands on NamoNest</h2>
+          </div>
 
-    <Link to="/products">
-      View All Brands <ArrowRight size={16} />
-    </Link>
-  </div>
+          <Link to="/shop">
+            View All Brands <ArrowRight size={16} />
+          </Link>
+        </div>
 
-  <BrandCarousel />
-</section>
+        <BrandCarousel />
+      </section>
+
     </main>
-
   );
 }

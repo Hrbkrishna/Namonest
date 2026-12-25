@@ -1,7 +1,12 @@
-
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Heart, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import {
+  Heart,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+} from "lucide-react";
+
 import "./NewArrival.css";
 
 const newProducts = [
@@ -107,9 +112,21 @@ const newProducts = [
   },
 ];
 
+const getSlug = (name = "") =>
+  name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const getWishlist = () => {
+  try {
+    return JSON.parse(localStorage.getItem("namonest_wishlist")) || [];
+  } catch {
+    return [];
+  }
+};
+
 export default function NewArrival() {
   const sliderRef = useRef(null);
   const pauseRef = useRef(false);
+  const [wishlist, setWishlist] = useState(getWishlist);
 
   const moveSlider = (direction) => {
     const slider = sliderRef.current;
@@ -129,10 +146,7 @@ export default function NewArrival() {
       }
     } else {
       if (slider.scrollLeft <= 5) {
-        slider.scrollTo({
-          left: slider.scrollWidth,
-          behavior: "smooth",
-        });
+        slider.scrollTo({ left: slider.scrollWidth, behavior: "smooth" });
       } else {
         slider.scrollBy({ left: -distance, behavior: "smooth" });
       }
@@ -141,55 +155,49 @@ export default function NewArrival() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      if (!pauseRef.current) {
-        moveSlider("next");
-      }
+      if (!pauseRef.current) moveSlider("next");
     }, 3000);
 
     return () => clearInterval(timer);
   }, []);
 
+  const toggleWishlist = (e, product) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const exists = wishlist.some(
+      (item) => String(item.id) === String(product.id)
+    );
+
+    const updated = exists
+      ? wishlist.filter((item) => String(item.id) !== String(product.id))
+      : [...wishlist, product];
+
+    setWishlist(updated);
+    localStorage.setItem("namonest_wishlist", JSON.stringify(updated));
+  };
+
   return (
     <section className="newarrival-section">
       <div className="newarrival-container">
-
         <div className="newarrival-header">
           <div className="newarrival-heading">
             <span className="newarrival-subtitle">
               <Sparkles size={13} />
               JUST LANDED AT NAMONEST
             </span>
-
-            <h2>
-              New <span>Arrivals</span>
-            </h2>
-
+            <h2>New <span>Arrivals</span></h2>
             <p>Fresh finds and exciting additions to explore.</p>
           </div>
 
           <div className="newarrival-actions">
-            <button
-              type="button"
-              className="newarrival-arrow"
-              onClick={() => moveSlider("prev")}
-              aria-label="Previous products"
-            >
+            <button type="button" className="newarrival-arrow" onClick={() => moveSlider("prev")} aria-label="Previous products">
               <ChevronLeft size={19} />
             </button>
-
-            <button
-              type="button"
-              className="newarrival-arrow"
-              onClick={() => moveSlider("next")}
-              aria-label="Next products"
-            >
+            <button type="button" className="newarrival-arrow" onClick={() => moveSlider("next")} aria-label="Next products">
               <ChevronRight size={19} />
             </button>
-
-            <Link
-              to="/collections/new-arrivals"
-              className="newarrival-view-all"
-            >
+            <Link to="/shop" className="newarrival-view-all">
               View All <span>↗</span>
             </Link>
           </div>
@@ -203,58 +211,58 @@ export default function NewArrival() {
           onTouchStart={() => (pauseRef.current = true)}
           onTouchEnd={() => (pauseRef.current = false)}
         >
-          {newProducts.map((product) => (
-            <article className="newarrival-card" key={product.id}>
-              <div className="newarrival-image-wrap">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="lazy"
-                />
+          {newProducts.map((product) => {
+            const slug = getSlug(product.name);
+            const isWishlisted = wishlist.some(
+              (item) => String(item.id) === String(product.id)
+            );
 
-                <span className="newarrival-badge">
-                  NEW
-                </span>
+            return (
+              <article className="newarrival-card" key={product.id}>
+                <div className="newarrival-image-wrap">
+                  <Link to={`/product/${slug}`} className="newarrival-product-link">
+                    <img src={product.image} alt={product.name} loading="lazy" />
+                  </Link>
 
-                <span className="newarrival-discount">
-                  {product.discount}
-                </span>
+                  <span className="newarrival-badge">NEW</span>
+                  <span className="newarrival-discount">{product.discount}</span>
 
-                <button
-                  type="button"
-                  className="newarrival-wishlist"
-                  aria-label={`Add ${product.name} to wishlist`}
-                  onClick={(e) =>
-                    e.currentTarget.classList.toggle("active")
-                  }
-                >
-                  <Heart size={16} />
-                </button>
-              </div>
-
-              <div className="newarrival-product-info">
-                <div className="newarrival-rating">
-                  <span>★</span>
-                  <strong>{product.rating}</strong>
-                  <small>({product.reviews})</small>
+                  <button
+                    type="button"
+                    className={`newarrival-wishlist ${isWishlisted ? "active" : ""}`}
+                    aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                    aria-pressed={isWishlisted}
+                    onClick={(e) => toggleWishlist(e, product)}
+                  >
+                    <Heart size={16} fill={isWishlisted ? "currentColor" : "none"} />
+                  </button>
                 </div>
 
-                <h3 title={product.name}>{product.name}</h3>
+                <div className="newarrival-product-info">
+                  <div className="newarrival-rating">
+                    <span>★</span>
+                    <strong>{product.rating}</strong>
+                    <small>({product.reviews})</small>
+                  </div>
 
-                <div className="newarrival-price">
-                  <strong>₹{product.price}</strong>
-                  <del>₹{product.oldPrice}</del>
+                  <Link to={`/product/${slug}`} className="newarrival-title-link">
+                    <h3 title={product.name}>{product.name}</h3>
+                  </Link>
+
+                  <div className="newarrival-price">
+                    <strong>₹{product.price}</strong>
+                    <del>₹{product.oldPrice}</del>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         <div className="newarrival-bottom">
           <span>Discover something new every day</span>
           <span>FRESH COLLECTION · 10 PRODUCTS</span>
         </div>
-
       </div>
     </section>
   );
