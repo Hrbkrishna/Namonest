@@ -1,0 +1,24 @@
+.site-header { position: relative; z-index: 10; background: #fff; }
+.announcement-bar { background: #f7f8f5; border-bottom: 1px solid var(--border); }
+.announcement-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #41483f; font-size: 11px; font-weight: 600; }
+.header-main { min-height: 76px; display: flex; align-items: center; gap: 24px; }
+.brand-logo, .footer-brand { color: var(--green); font-family: "Playfair Display", Georgia, serif; font-size: 31px; font-weight: 800; letter-spacing: -1.5px; white-space: nowrap; }
+.brand-logo span { color: var(--brown); }
+.location-button { display: flex; align-items: center; gap: 7px; border: 0; background: none; text-align: left; font-size: 10px; color: var(--muted); }
+.location-button svg { color: var(--green); }
+.location-button strong { color: var(--text); font-size: 11px; }
+.header-search { flex: 1; display: flex; height: 43px; border: 1px solid #c9b7a8; border-radius: 9px; overflow: hidden; }
+.header-search input { width: 100%; min-width: 0; border: 0; outline: 0; padding: 0 14px; font-size: 13px; }
+.header-search button { width: 48px; flex: 0 0 48px; border: 0; background: var(--brown); color: #fff; display: grid; place-items: center; }
+.header-actions { display: flex; align-items: center; gap: 17px; }
+.header-actions a { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.header-actions svg { width: 19px; height: 19px; }
+.category-nav { background: var(--green); color: #fff; }
+.nav-inner { min-height: 42px; display: flex; align-items: center; gap: 18px; }
+.all-categories { display: flex; align-items: center; gap: 7px; border: 0; border-radius: 6px; padding: 9px 13px; background: var(--brown); color: #fff; font-weight: 700; font-size: 12px; white-space: nowrap; }
+.nav-links { display: flex; align-items: center; justify-content: space-between; gap: 17px; width: 100%; overflow-x: auto; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { font-size: 11px; font-weight: 600; white-space: nowrap; padding: 14px 0; opacity: .94; }
+.nav-links a.active, .nav-links a:hover { color: #f2d7a8; }
+@media (max-width: 900px) { .header-main { gap: 12px; flex-wrap: wrap; padding-block: 12px; } .header-search { order: 3; flex-basis: 100%; } .location-button { display: none; } .header-actions { margin-left: auto; } .announcement-inner span:nth-child(n+3) { display: none; } }
+@media (max-width: 560px) { .brand-logo { font-size: 26px; } .header-actions { gap: 12px; } .header-actions a span { display: none; } .nav-inner { width: 100%; padding-left: 14px; } .all-categories { margin-left: 0; } .nav-links { padding-right: 14px; } }

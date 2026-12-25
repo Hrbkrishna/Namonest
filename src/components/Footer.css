@@ -1,0 +1,17 @@
+.site-footer { margin-top: 54px; background: #fff; border-top: 1px solid var(--border); }
+.footer-newsletter { background: var(--green-dark); color: #fff; }
+.newsletter-inner { min-height: 112px; display: grid; grid-template-columns: 1fr 1.5fr .6fr; align-items: center; gap: 28px; padding-block: 18px; }
+.footer-brand { color: #fff; font-size: 27px; }
+.newsletter-inner p { margin: 4px 0 0; font-size: 11px; opacity: .82; }
+.newsletter-copy form { display: flex; max-width: 440px; margin-top: 9px; }
+.newsletter-copy input { min-width: 0; flex: 1; padding: 10px 12px; border: 0; border-radius: 6px 0 0 6px; outline: 0; }
+.newsletter-copy button { border: 0; padding: 0 16px; border-radius: 0 6px 6px 0; background: var(--brown); color: #fff; font-weight: 700; }
+.social-links > div { display: flex; gap: 12px; margin-top: 10px; }
+.social-links svg { width: 19px; height: 19px; }
+.footer-columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-block: 28px; }
+.footer-columns h4 { margin: 0 0 12px; font-size: 13px; }
+.footer-columns a { display: block; width: fit-content; margin: 7px 0; color: #5f665e; font-size: 12px; }
+.app-store-placeholder { width: fit-content; margin: 8px 0; padding: 8px 13px; border-radius: 6px; background: #171717; color: #fff; font-size: 11px; }
+.footer-bottom { border-top: 1px solid var(--border); }
+.footer-bottom .container { display: flex; justify-content: space-between; gap: 15px; padding-block: 14px; font-size: 11px; font-weight: 700; color: var(--green); }
+@media (max-width: 700px) { .newsletter-inner { grid-template-columns: 1fr; gap: 18px; } .footer-columns { grid-template-columns: repeat(2, 1fr); gap: 22px; } .footer-bottom .container { flex-wrap: wrap; justify-content: center; } }
